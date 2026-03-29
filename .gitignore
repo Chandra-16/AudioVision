@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+temp/*
+!temp/.gitkeep
+.env
+venv/
+.vscode/
