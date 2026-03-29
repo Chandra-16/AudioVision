@@ -158,7 +158,7 @@ with tabs[0]:
         st.markdown("""
             <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);
             border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:0.85rem;color:#94a3b8;">
-            💡 <b>Parliament Mode:</b> Select your spoken language and your target language. The AI will transcribe and translate your voice instantly!
+            💡 <b>Select your spoken language and your target language. The AI will transcribe and translate your voice instantly!
             </div>
         """, unsafe_allow_html=True)
         

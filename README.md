@@ -1,10 +1,10 @@
 # 🌊 AudioVision: Multimodal Intelligence Hub
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://audiovision.streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://audiovisionv1.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**AudioVision** is a sleek, modern multimodal AI application that bridges the gap between Speech, Vision, and Natural Language Processing. Built with a high-performance dark-themed UI, it serves as an all-in-one suite for real-time transcription, "Parliament-style" translation, and intelligent optical character recognition.
+**AudioVision** is a sleek, modern multimodal AI application that bridges the gap between Speech, Vision, and Natural Language Processing. Built with a high-performance dark-themed UI, it serves as an all-in-one suite for real-time transcription, live translation, and intelligent optical character recognition.
 
 ---
 
@@ -12,7 +12,7 @@
 
 ### 🎤 1. Speech Engine (The Communications Hub)
 * **Universal Transcription:** Powered by OpenAI's Whisper (Tiny), offering high-accuracy speech-to-text.
-* **Parliament Mode:** Live translation of spoken audio. Select your source and target languages for instant cross-lingual transcription.
+* **Multilingual Translation:** Instant cross-lingual transcription. Select your source and target languages to hear in one language and read in another.
 * **Context Assistant:** An integrated NLP layer that analyzes your speech to provide summaries, intent detection (Health, Productivity, etc.), and actionable next steps.
 
 ### 🔊 2. Voice Studio (The Content Creation Hub)
@@ -121,4 +121,4 @@ Distributed under the MIT License.
 
 ---
 
-### Developed by [Chandra](https://github.com/Chandra-16)
+### Developed with ❤️ by [Chandra](https://github.com/Chandra-16)
