@@ -220,6 +220,12 @@ with tabs[0]:
 with tabs[1]:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown('<div class="card-title"><span class="icon">🔊</span> Voice Studio — Text to Speech &amp; Translation</div>', unsafe_allow_html=True)
+    st.markdown("""
+        <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);
+        border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:0.85rem;color:#94a3b8;">
+        💡 <b>Voice Studio:</b> Type or paste your script below, choose a target language, and instantly generate a high-fidelity voiceover!
+        </div>
+    """, unsafe_allow_html=True)
 
     VOICE_LANG_MAP = {
         "English": "en", "Hindi": "hi", "Telugu": "te", "Tamil": "ta", "Kannada": "kn", "Malayalam": "ml",
@@ -239,17 +245,19 @@ with tabs[1]:
 
     if vs_generate and vs_text.strip():
         word_count = len(vs_text.split())
-        translated = None
-        speak_text = vs_text
         
-        if vs_lang_code != "en":
-            with st.spinner("Translating…"):
-                translated = translate_text(vs_text, vs_lang_code)
-                if translated.startswith("⚠️"):
-                    st.error(translated)
-                    translated = None
-                else:
-                    speak_text = translated
+        # ALWAYS translate, regardless of target language, to catch non-English inputs
+        with st.spinner(f"Translating to {vs_lang_label}…"):
+            translated = translate_text(vs_text, vs_lang_code)
+            
+        if translated and translated.startswith("⚠️"):
+            st.error(translated)
+            speak_text = vs_text  # Fallback to original text if API fails
+            show_translation_box = False
+        else:
+            speak_text = translated
+            # Only show the translation box if the text actually changed
+            show_translation_box = (translated.strip().lower() != vs_text.strip().lower())
 
         with st.spinner(f"Generating audio ({word_count} words)…"):
             audio_buf = text_to_speech(speak_text, lang=vs_lang_code)
@@ -257,15 +265,15 @@ with tabs[1]:
         if isinstance(audio_buf, str):
             st.error(audio_buf)
         else:
-            if translated:
+            if show_translation_box:
                 st.markdown(f'<div class="result-label">Translated Text ({vs_lang_label})</div><div class="result-box">{translated}</div>', unsafe_allow_html=True)
                 st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+                
             st.markdown('<div class="result-label">Generated Audio</div>', unsafe_allow_html=True)
-            st.audio(audio_buf, format="audio/mp3")
+            st.audio(audio_buf, format="audio/mp3", autoplay=True)
         cleanup_old_files()
 
     st.markdown('</div>', unsafe_allow_html=True)
-
 # ══════════════════════════════════════════════════
 # TAB 3 — VISION ASSISTANT
 # ══════════════════════════════════════════════════
@@ -307,6 +315,15 @@ with tabs[2]:
 
     # ── CAMERA READER (Mobile/Cloud Safe) ─────────────────────────────────
     if st.session_state["ocr_mode_sel"] == "camera":
+        
+        # INSTRUCTION BLOCK ADDED HERE
+        st.markdown("""
+            <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);
+            border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:0.85rem;color:#94a3b8;">
+            💡 <b>Live Scanner:</b> Take a picture of any text, document, or sign. The AI will extract the words and can read them aloud for you!
+            </div>
+        """, unsafe_allow_html=True)
+
         col_cam, col_res = st.columns([1, 1])
 
         with col_cam:

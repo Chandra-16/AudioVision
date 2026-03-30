@@ -8,11 +8,15 @@ from utils.error_handler import handle_ocr_error
 _reader_cache = {}
 
 
+import streamlit as st
+
+@st.cache_resource
 def get_reader(langs=('en',)):
-    key = tuple(sorted(langs))
-    if key not in _reader_cache:
-        _reader_cache[key] = easyocr.Reader(list(langs), gpu=False)
-    return _reader_cache[key]
+    """
+    Using st.cache_resource ensures the model is only loaded/downloaded 
+    ONCE and kept in memory, without blocking the app startup.
+    """
+    return easyocr.Reader(list(langs), gpu=False)
 
 
 def extract_text_from_image(uploaded_image, langs=('en',), confidence_threshold=0.3):

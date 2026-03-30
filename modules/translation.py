@@ -2,6 +2,7 @@ from deep_translator import GoogleTranslator
 from utils.error_handler import handle_translation_error
 
 SUPPORTED_LANGUAGES = {
+    "English": "en",
     "Hindi": "hi",
     "Telugu": "te",
     "Tamil": "ta",

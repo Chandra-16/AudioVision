@@ -29,13 +29,13 @@ def _split_sentences(text: str, max_chars: int = 200) -> list[str]:
         chunks.append(current)
     return chunks if chunks else [text.strip()]
 
-
 def _tts_chunk(args) -> bytes | None:
     """Generate TTS for a single chunk. Returns mp3 bytes or None on error."""
     text, lang = args
     try:
         buf = io.BytesIO()
-        gTTS(text=text, lang=lang, slow=False).write_to_fp(buf)
+        # Added lang_check=False to force bypass the library's outdated dictionary!
+        gTTS(text=text, lang=lang, slow=False, lang_check=False).write_to_fp(buf)
         return buf.getvalue()
     except Exception:
         return None
