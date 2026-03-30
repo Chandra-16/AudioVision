@@ -9,7 +9,7 @@ INTENT_RULES = [
         "border": "rgba(239,68,68,0.3)",
         "keywords": [
             "headache","fever","pain","sick","doctor","hospital","medicine","pill",
-            "symptoms","cough","cold","flu","injury","hurt","bleeding","dizzy",
+            "symptoms","cough","cold","flu","injury","hurt","bleeding","dizzy","cramps",
             "nausea","vomit","prescription","pharmacy","clinic","emergency","ambulance"
         ],
         "advice": "Health concern detected in your speech.",
