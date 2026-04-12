@@ -31,7 +31,6 @@ def translate_text(text, target_language):
         if not text or not text.strip():
             return "Please enter text to translate."
 
-        # deep-translator expects the language code string directly
         translator = GoogleTranslator(source="auto", target=target_language)
         result = translator.translate(text.strip())
 

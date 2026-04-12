@@ -105,9 +105,9 @@ tabs = st.tabs([
     "🖼️  Vision Assistant",
 ])
 
-# ══════════════════════════════════════════════════
+# -------------------------------------------------
 # TAB 1 — SPEECH ENGINE
-# ══════════════════════════════════════════════════
+# -------------------------------------------------
 with tabs[0]:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown('<div class="card-title"><span class="icon">🎤</span> Speech Engine</div>', unsafe_allow_html=True)
@@ -153,7 +153,7 @@ with tabs[0]:
             target_lang_label = st.selectbox("🌍 Translate into:", list(stt_target_options.keys()), index=0)
             target_lang_code = stt_target_options[target_lang_label]
 
-    # ── RECORD AUDIO (Mobile/Cloud Safe) ───────────────────────────────────
+    # ── RECORD AUDIO
     if st.session_state["stt_mode"] == "record":
         st.markdown("""
             <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);
@@ -183,7 +183,7 @@ with tabs[0]:
 
             render_context_assistant(text)
 
-    # ── UPLOAD AUDIO ───────────────────────────────────────────────────────
+    # ── UPLOAD AUDIO
     else:
         uploaded_file = st.file_uploader("Upload an audio file", type=["wav", "mp3", "m4a", "ogg"], key="stt_upload")
         if uploaded_file:
@@ -214,9 +214,9 @@ with tabs[0]:
 
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ══════════════════════════════════════════════════
-# TAB 2 — VOICE STUDIO (TTS + Translation)
-# ══════════════════════════════════════════════════
+# --------------------------------------------------
+# TAB 2 — VOICE STUDIO
+# --------------------------------------------------
 with tabs[1]:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown('<div class="card-title"><span class="icon">🔊</span> Voice Studio — Text to Speech &amp; Translation</div>', unsafe_allow_html=True)
@@ -246,17 +246,15 @@ with tabs[1]:
     if vs_generate and vs_text.strip():
         word_count = len(vs_text.split())
         
-        # ALWAYS translate, regardless of target language, to catch non-English inputs
         with st.spinner(f"Translating to {vs_lang_label}…"):
             translated = translate_text(vs_text, vs_lang_code)
             
         if translated and translated.startswith("⚠️"):
             st.error(translated)
-            speak_text = vs_text  # Fallback to original text if API fails
+            speak_text = vs_text
             show_translation_box = False
         else:
             speak_text = translated
-            # Only show the translation box if the text actually changed
             show_translation_box = (translated.strip().lower() != vs_text.strip().lower())
 
         with st.spinner(f"Generating audio ({word_count} words)…"):
@@ -274,9 +272,9 @@ with tabs[1]:
         cleanup_old_files()
 
     st.markdown('</div>', unsafe_allow_html=True)
-# ══════════════════════════════════════════════════
+# --------------------------------------------------
 # TAB 3 — VISION ASSISTANT
-# ══════════════════════════════════════════════════
+# --------------------------------------------------
 with tabs[2]:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown('<div class="card-title"><span class="icon">👁️</span> Vision Assistant (OCR + TTS)</div>', unsafe_allow_html=True)
@@ -313,7 +311,7 @@ with tabs[2]:
         "English + Bengali": ('en', 'bn')
     }
 
-    # ── CAMERA READER (Mobile/Cloud Safe) ─────────────────────────────────
+    # ── CAMERA READER
     if st.session_state["ocr_mode_sel"] == "camera":
         
         # INSTRUCTION BLOCK ADDED HERE
@@ -363,7 +361,7 @@ with tabs[2]:
                     else:
                         vision_text_slot.warning("No readable text found. Please try a clearer angle.")
 
-    # ── UPLOAD IMAGE ──────────────────────────────────────────────────────
+    # ── UPLOAD IMAGE
     else:
         col1, col2 = st.columns([3, 1])
         with col1:

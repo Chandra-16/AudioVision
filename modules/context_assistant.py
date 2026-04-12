@@ -120,8 +120,8 @@ def analyze_intent(text: str) -> dict | None:
 
     text_lower = text.lower()
 
-    for rule in INTENT_RULES[:-1]:   # skip fallback in loop
+    for rule in INTENT_RULES[:-1]:
         if any(kw in text_lower for kw in rule["keywords"]):
             return rule
 
-    return INTENT_RULES[-1]   # general fallback
+    return INTENT_RULES[-1]

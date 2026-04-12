@@ -34,7 +34,6 @@ def _tts_chunk(args) -> bytes | None:
     text, lang = args
     try:
         buf = io.BytesIO()
-        # Added lang_check=False to force bypass the library's outdated dictionary!
         gTTS(text=text, lang=lang, slow=False, lang_check=False).write_to_fp(buf)
         return buf.getvalue()
     except Exception:

@@ -4,7 +4,6 @@ from PIL import Image
 import re
 from utils.error_handler import handle_ocr_error
 
-# Load once at module level (expensive operation)
 _reader_cache = {}
 
 

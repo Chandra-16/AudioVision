@@ -3,7 +3,6 @@ import speech_recognition as sr
 from utils.file_manager import save_uploaded_audio
 from utils.error_handler import handle_audio_error
 
-# Cache Whisper model — loads once, reused on every call
 _whisper_model = None
 
 def _get_whisper_model():
@@ -22,15 +21,13 @@ def recognize_from_audio_file(uploaded_file, language="en-US"):
     """
     temp_path = save_uploaded_audio(uploaded_file)
 
-    # Whisper uses 2-letter codes (e.g., 'te' from 'te-IN')
     whisper_lang = language.split("-")[0]
 
-    # ── Whisper ──────────────────────────────────────────────────────────────
     try:
         model = _get_whisper_model()
         result = model.transcribe(
             temp_path,
-            language=whisper_lang,  # AI now listens in the chosen language!
+            language=whisper_lang,
             task="transcribe",
             fp16=False,
             verbose=False,
@@ -39,12 +36,12 @@ def recognize_from_audio_file(uploaded_file, language="en-US"):
         return result["text"].strip()
 
     except ImportError:
-        pass  # not installed
+        pass
 
     except Exception:
-        pass  # failed — fall through
+        pass 
 
-    # ── Google STT fallback ──────────────────────────────────────────────────
+    # ── Google STT fallback 
     recognizer = sr.Recognizer()
     try:
         with sr.AudioFile(temp_path) as source:

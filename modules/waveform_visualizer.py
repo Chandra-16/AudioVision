@@ -14,16 +14,14 @@ def plot_waveform(uploaded_audio):
             n_frames = wf.getnframes()
             signal = np.frombuffer(wf.readframes(-1), dtype=np.int16)
 
-        # Downsample for performance
         step = max(1, len(signal) // 4000)
         signal_ds = signal[::step]
         time_axis = np.linspace(0, n_frames / framerate, len(signal_ds))
 
-        # FFT for frequency spectrum
+
         fft_vals = np.abs(np.fft.rfft(signal))
         fft_freqs = np.fft.rfftfreq(len(signal), d=1 / framerate)
 
-        # Only show up to 8kHz
         freq_mask = fft_freqs <= 8000
         fft_vals = fft_vals[freq_mask]
         fft_freqs = fft_freqs[freq_mask]
@@ -31,7 +29,7 @@ def plot_waveform(uploaded_audio):
         fig = make_subplots(
             rows=2, cols=1,
             subplot_titles=("Waveform", "Frequency Spectrum"),
-            vertical_spacing=0.22,   # more gap so titles don't overlap x-axis labels
+            vertical_spacing=0.22,
             row_heights=[0.5, 0.5]
         )
 
@@ -65,12 +63,11 @@ def plot_waveform(uploaded_audio):
             template="plotly_dark",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            height=580,              # taller so both plots have breathing room
+            height=580,
             showlegend=False,
             margin=dict(l=60, r=20, t=50, b=50)
         )
 
-        # Style subplot titles
         for ann in fig.layout.annotations:
             ann.font.size = 13
             ann.font.color = "#94a3b8"
@@ -87,7 +84,6 @@ def plot_waveform(uploaded_audio):
         return fig
 
     except Exception as e:
-        # Return empty figure on error
         fig = go.Figure()
         fig.update_layout(
             template="plotly_dark",
