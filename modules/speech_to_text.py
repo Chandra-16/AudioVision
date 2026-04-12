@@ -19,32 +19,27 @@ def recognize_from_audio_file(uploaded_file, language="en-US"):
     Uses Whisper tiny (cached, fast) → falls back to Google STT.
     """
     temp_path = save_uploaded_audio(uploaded_file)
-
-    # ── FIX: Ensure correct language mapping ──
-    # Whisper uses 'te', 'hi', 'en'. Google uses 'te-IN', 'hi-IN', 'en-US'.
     whisper_lang = language.split("-")[0].lower()
 
     try:
         model = _get_whisper_model()
-        
-        # We set condition_on_previous_text=False to prevent "hallucinations" 
-        # or it repeating text from a previous failed detection.
         result = model.transcribe(
             temp_path,
             language=whisper_lang,
             task="transcribe",
             fp16=False,
             verbose=False,
-            condition_on_previous_text=False, 
+            condition_on_previous_text=False,
+            best_of=5,
+            beam_size=5,
+            patience=1.0 
         )
         
-        # If whisper fails to return meaningful text, we jump to Google
         text = result.get("text", "").strip()
         if text:
             return text
 
     except Exception:
-        # If Whisper fails (e.g., memory issues), we fallback gracefully
         pass 
 
     # ── Google STT fallback ──
@@ -52,7 +47,6 @@ def recognize_from_audio_file(uploaded_file, language="en-US"):
     try:
         with sr.AudioFile(temp_path) as source:
             audio = recognizer.record(source)
-        # Google needs the full code (e.g., "te-IN")
         return recognizer.recognize_google(audio, language=language)
     except sr.UnknownValueError:
         return "Could not understand the audio."
@@ -61,7 +55,6 @@ def recognize_from_audio_file(uploaded_file, language="en-US"):
     except Exception as e:
         return handle_audio_error(e)
     finally:
-        # Clean up the temp file
         if os.path.exists(temp_path):
             try:
                 os.remove(temp_path)

@@ -167,8 +167,7 @@ with tabs[0]:
         if audio_note:
             with st.spinner("Transcribing your voice..."):
                 text = recognize_from_audio_file(audio_note, language=source_lang_code)
-
-            st.markdown(f'<div class="result-label">Original Transcription (Auto-Detected)</div><div class="result-box">{text}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="result-label">Original Transcription ({source_lang_label})</div><div class="result-box">{text}</div>', unsafe_allow_html=True)
             
             # TRANSLATION INJECTION
             if target_lang_code != "none" and text:
@@ -195,9 +194,11 @@ with tabs[0]:
                 fig = plot_waveform(uploaded_file)
                 uploaded_file.seek(0)
                 text = recognize_from_audio_file(uploaded_file, language=source_lang_code)
+                # Pass the source_lang_code here as well
+                text = recognize_from_audio_file(uploaded_file, language=source_lang_code)
 
             st.plotly_chart(fig, use_container_width=True)
-            st.markdown(f'<div class="result-label">Original Transcription (Auto-Detected)</div><div class="result-box">{text}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="result-label">Original Transcription ({source_lang_label})</div><div class="result-box">{text}</div>', unsafe_allow_html=True)
             
             # TRANSLATION INJECTION
             if target_lang_code != "none" and text:
